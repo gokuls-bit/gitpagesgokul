@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Small Honest Apology 🌸</title>
-    
+
     <!-- Google Fonts for Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+
     <style>
         * {
             box-sizing: border-box;
@@ -31,9 +32,17 @@
         }
 
         @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         /* Glassmorphism Card for a Premium Feel */
@@ -47,7 +56,7 @@
             padding: 50px 45px;
             border-radius: 28px;
             text-align: center;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.06), 0 0 40px rgba(255, 182, 193, 0.4);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.06), 0 0 40px rgba(255, 182, 193, 0.4);
             animation: cardEnter 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
             transform: translateY(40px);
             opacity: 0;
@@ -138,37 +147,42 @@
             transform: translateY(0);
         }
 
-        /* Improved Petal Animation for a Dynamic Design */
+        /* Realistic Cherry Blossom Animations 🌸 */
         .petal {
             position: absolute;
             top: -50px;
-            background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
-            border-radius: 150% 0 150% 0;
-            opacity: 0.6;
-            animation: fall linear infinite;
-            box-shadow: 0 0 15px rgba(255, 182, 193, 0.4);
             z-index: 1;
             pointer-events: none;
+            user-select: none;
+            animation: fall linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            --petal-opacity: 0.8;
         }
 
         @keyframes fall {
-            0% { 
-                transform: translateY(-10vh) rotate(0deg) translateX(0); 
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0) scale(0.8);
                 opacity: 0;
             }
-            10% {
-                opacity: 0.6;
+
+            15% {
+                opacity: var(--petal-opacity);
             }
-            90% {
-                opacity: 0.6;
+
+            85% {
+                opacity: var(--petal-opacity);
             }
-            100% { 
-                transform: translateY(115vh) rotate(720deg) translateX(100px); 
+
+            100% {
+                transform: translateY(115vh) rotate(720deg) translateX(180px) scale(1.1);
                 opacity: 0;
             }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Updated Audio Source to Fix Music -->
@@ -179,23 +193,23 @@
 
     <div class="card">
         <h1>🌸 I'm Really Sorry</h1>
-        
+
         <p>
             I just wanted to say a sincere sorry if my actions caused confusion or made things uncomfortable.
             That was never my intention.
         </p>
-        
+
         <p>
             The situations on Social Media were not meant to create misunderstanding.
             I truly respect you and your space.
         </p>
-        
+
         <p>
             Sometimes mistakes happen, but I believe honesty is better than leaving things unsaid.
         </p>
 
         <button id="revealBtn" onclick="revealMessage()">Read One Honest Thing</button>
-        
+
         <p id="extra">
             You are someone I genuinely respect and value as a person. <br>
             I just hope things between us stay calm, respectful, and positive. 🌸
@@ -208,21 +222,21 @@
             const extra = document.getElementById("extra");
             const btn = document.getElementById("revealBtn");
             const music = document.getElementById("bgMusic");
-            
+
             // Smoothly hide button
             btn.style.opacity = '0';
             btn.style.transform = 'translateY(10px)';
             btn.style.pointerEvents = 'none';
-            
+
             setTimeout(() => {
                 btn.style.display = 'none';
-                
+
                 // Show message container
                 extra.style.display = "block";
-                
+
                 // Trigger browser reflow to allow transition
                 void extra.offsetWidth;
-                
+
                 // Trigger CSS transition using '.show' class
                 extra.classList.add("show");
             }, 300);
@@ -236,34 +250,51 @@
             });
         }
 
-        // Generate dynamic organic petals
+        // Generate dynamic organic cherry blossoms and petals
         function createPetals() {
-            const petalCount = 40;
-            
+            const petalCount = 45;
+            const flavors = ['', '🌸', '🌸', '💮'];
+
             for (let i = 0; i < petalCount; i++) {
                 let petal = document.createElement("div");
                 petal.classList.add("petal");
-                
-                // Random properties for natural look
-                const size = 12 + Math.random() * 15; // 12px to 27px
-                const leftPos = Math.random() * 100; // 0vw to 100vw
-                const animDuration = 6 + Math.random() * 10; // 6s to 16s
-                const animDelay = Math.random() * 8; // 0s to 8s
-                const opacity = 0.4 + Math.random() * 0.5; // 0.4 to 0.9
-                
-                petal.style.width = `${size}px`;
-                petal.style.height = `${size}px`;
+
+                const type = flavors[Math.floor(Math.random() * flavors.length)];
+                const opacity = 0.5 + Math.random() * 0.4;
+                petal.style.setProperty('--petal-opacity', opacity);
+
+                if (type === '') {
+                    // CSS loose petal Shape
+                    const size = 10 + Math.random() * 14;
+                    petal.style.width = `${size}px`;
+                    petal.style.height = `${size}px`;
+                    petal.style.background = 'linear-gradient(135deg, #ffb6c1, #ffc0cb)';
+                    petal.style.borderRadius = '150% 0 150% 0';
+                    petal.style.boxShadow = '0 0 15px rgba(255, 182, 193, 0.4)';
+                } else {
+                    // Emoji Full Blossom
+                    const size = 16 + Math.random() * 18;
+                    petal.innerText = type;
+                    petal.style.fontSize = `${size}px`;
+                    petal.style.filter = 'drop-shadow(0 0 8px rgba(255, 182, 193, 0.3))';
+                }
+
+                // Random animation properties (wind intensity & floating physics)
+                const leftPos = Math.random() * 100;
+                const animDuration = 6 + Math.random() * 14;
+                const animDelay = Math.random() * 10;
+
                 petal.style.left = `${leftPos}vw`;
                 petal.style.animationDuration = `${animDuration}s`;
                 petal.style.animationDelay = `${animDelay}s`;
-                petal.style.opacity = opacity;
-                
+
                 document.body.appendChild(petal);
             }
         }
-        
+
         // Init animation
         window.onload = createPetals;
     </script>
 </body>
+
 </html>
